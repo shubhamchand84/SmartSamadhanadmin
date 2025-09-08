@@ -142,9 +142,7 @@ export const Issues = () => {
             <h1 className="text-3xl font-bold text-primary">All Issues</h1>
             <p className="text-muted-foreground">Complete civic issue management and tracking</p>
           </div>
-          <Badge variant="outline" className="border-dashed border-2 bg-yellow-50 text-yellow-800">
-            🚧 HACKATHON PROTOTYPE
-          </Badge>
+       
         </div>
         <div className="flex items-center space-x-3">
           <Button variant="outline" size="sm">

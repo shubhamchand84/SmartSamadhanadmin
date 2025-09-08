@@ -10,7 +10,7 @@ import {
   Menu,
   X
 } from "lucide-react";
-import logoFull from "../assets/logo-full.png";
+import logoFull from "../assets/smartsamadhan.jpg";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";

@@ -170,11 +170,16 @@ export const IssueDetail = () => {
             Back to Issues
           </Button>
         </Link>
-        <div className="prototype-badge">
-          <Badge variant="outline" className="border-dashed border-2 bg-yellow-50 text-yellow-800">
-            🚧 HACKATHON PROTOTYPE
-          </Badge>
-        </div>
+       {/* Header */}
+<div className="flex items-center space-x-4">
+  <Link to="/issues">
+    <Button variant="outline" size="sm">
+      <ArrowLeft className="h-4 w-4 mr-2" />
+      Back to Issues
+    </Button>
+  </Link>
+</div>
+
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
