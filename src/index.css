@@ -168,9 +168,60 @@ All colors MUST be HSL.
   @apply bg-warning/10 text-warning border-warning/20;
 }
 
-.status-urgent {
-  @apply bg-urgent/10 text-urgent border-urgent/20;
-}
+  /* Custom Animation Classes */
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  /* Prototype Styles for Hackathon */
+  .prototype-card {
+    position: relative;
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--accent))/5 100%);
+  }
+  
+  .prototype-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px; 
+    bottom: -2px;
+    background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .prototype-card:hover::before {
+    opacity: 0.1;
+  }
+  
+  .prototype-dept-tag {
+    background: linear-gradient(135deg, hsl(var(--primary))/10 0%, hsl(var(--accent))/20 100%);
+    border: 1px dashed hsl(var(--primary))/30;
+    color: hsl(var(--primary));
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .prototype-btn {
+    background: linear-gradient(135deg, hsl(var(--accent))/10 0%, hsl(var(--background)) 100%);
+    border: 1px dashed hsl(var(--border));
+    transition: all 0.2s ease;
+  }
+  
+  .prototype-btn:hover {
+    background: linear-gradient(135deg, hsl(var(--primary))/10 0%, hsl(var(--accent))/20 100%);
+    border-color: hsl(var(--primary))/50;
+    transform: translateY(-1px);
+  }
+  
+  .prototype-badge {
+    animation: pulse 2s infinite;
+  }
 
 @layer base {
   * {

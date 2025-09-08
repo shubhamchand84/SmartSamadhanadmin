@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,9 @@ import {
   Eye,
   MapPin,
   Calendar,
-  Building
+  Building,
+  MessageCircle,
+  Zap
 } from "lucide-react";
 
 export const Issues = () => {
@@ -86,24 +89,24 @@ export const Issues = () => {
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
       case "urgent":
-        return <Badge variant="urgent">Urgent</Badge>;
+        return <Badge variant="urgent">⚡ URGENT</Badge>;
       case "high":
-        return <Badge variant="destructive">High</Badge>;
+        return <Badge variant="destructive">🔥 HIGH</Badge>;
       case "medium":
-        return <Badge variant="warning">Medium</Badge>;
+        return <Badge variant="warning">⚠️ MEDIUM</Badge>;
       default:
-        return <Badge variant="secondary">Low</Badge>;
+        return <Badge variant="secondary">📋 LOW</Badge>;
     }
   };
 
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "resolved":
-        return <Badge variant="success">Resolved</Badge>;
+        return <Badge variant="success">✅ RESOLVED</Badge>;
       case "pending":
-        return <Badge variant="pending">Pending</Badge>;
+        return <Badge variant="pending">⏳ PENDING</Badge>;
       case "in-progress":
-        return <Badge variant="warning">In Progress</Badge>;
+        return <Badge variant="warning">🔄 IN PROGRESS</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -134,9 +137,14 @@ export const Issues = () => {
     <div className="container mx-auto p-6 space-y-6 animate-fade-in">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
-        <div>
-          <h1 className="text-3xl font-bold text-primary">All Issues</h1>
-          <p className="text-muted-foreground">Complete civic issue management and tracking</p>
+        <div className="flex items-center space-x-4">
+          <div>
+            <h1 className="text-3xl font-bold text-primary">All Issues</h1>
+            <p className="text-muted-foreground">Complete civic issue management and tracking</p>
+          </div>
+          <Badge variant="outline" className="border-dashed border-2 bg-yellow-50 text-yellow-800">
+            🚧 HACKATHON PROTOTYPE
+          </Badge>
         </div>
         <div className="flex items-center space-x-3">
           <Button variant="outline" size="sm">
@@ -197,18 +205,22 @@ export const Issues = () => {
       {/* Issues List */}
       <div className="space-y-4">
         {filteredIssues.map((issue) => (
-          <Card key={issue.id} className="hover:shadow-lg transition-shadow animate-slide-up">
-            <CardContent className="pt-6">
-              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between space-y-4 lg:space-y-0">
-                {/* Issue Details */}
-                <div className="flex-1">
-                  <div className="flex items-center space-x-3 mb-3">
-                    <span className="text-xs font-mono text-muted-foreground bg-muted px-2 py-1 rounded">
-                      {issue.id}
-                    </span>
-                    {getPriorityBadge(issue.priority)}
-                    {getStatusBadge(issue.status)}
-                  </div>
+          <Card key={issue.id} className="prototype-card border-dashed border-2 hover:shadow-lg hover:border-primary/30 transition-all cursor-pointer animate-slide-up">
+            <Link to={`/issues/${issue.id}`}>
+              <CardContent className="pt-6">
+                <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between space-y-4 lg:space-y-0">
+                  {/* Issue Details */}
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-3 mb-3 flex-wrap">
+                      <span className="text-xs font-mono text-muted-foreground bg-muted px-2 py-1 rounded">
+                        {issue.id}
+                      </span>
+                      {getPriorityBadge(issue.priority)}
+                      {getStatusBadge(issue.status)}
+                      <Badge variant="outline" className="prototype-dept-tag">
+                        {issue.department}
+                      </Badge>
+                    </div>
                   
                   <h3 className="text-lg font-semibold text-foreground mb-2">{issue.title}</h3>
                   <p className="text-muted-foreground mb-4 leading-relaxed">{issue.description}</p>
@@ -248,19 +260,24 @@ export const Issues = () => {
                   )}
                 </div>
 
-                {/* Actions */}
-                <div className="flex flex-row lg:flex-col space-x-2 lg:space-x-0 lg:space-y-2">
-                  <Button variant="outline" size="sm" className="flex-1 lg:flex-none">
-                    <Eye className="h-4 w-4 mr-2" />
-                    View Details
-                  </Button>
-                  <Button variant="outline" size="sm" className="flex-1 lg:flex-none">
-                    <MapPin className="h-4 w-4 mr-2" />
-                    View on Map
-                  </Button>
+                  {/* Actions */}
+                  <div className="flex flex-row lg:flex-col space-x-2 lg:space-x-0 lg:space-y-2">
+                    <Button variant="outline" size="sm" className="flex-1 lg:flex-none prototype-btn">
+                      <Eye className="h-4 w-4 mr-2" />
+                      View Details
+                    </Button>
+                    <Button variant="outline" size="sm" className="flex-1 lg:flex-none">
+                      <MessageCircle className="h-4 w-4 mr-2" />
+                      Chat
+                    </Button>
+                    <Button variant="outline" size="sm" className="flex-1 lg:flex-none">
+                      <MapPin className="h-4 w-4 mr-2" />
+                      Map
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            </CardContent>
+              </CardContent>
+            </Link>
           </Card>
         ))}
       </div>
