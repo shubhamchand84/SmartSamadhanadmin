@@ -10,7 +10,7 @@ import {
   Menu,
   X
 } from "lucide-react";
-import logoIcon from "../assets/logo-icon.png";
+import logoFull from "../assets/logo-full.png";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
@@ -72,11 +72,7 @@ export const Navigation = () => {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-3">
-              <img src={logoIcon} alt="Smart Samadhaan" className="h-10 w-10" />
-              <div>
-                <h1 className="text-xl font-bold text-primary">Smart Samadhaan</h1>
-                <p className="text-xs text-muted-foreground">Civic Issue Management</p>
-              </div>
+              <img src={logoFull} alt="Smart Samadhaan" className="h-12 w-auto" />
             </Link>
 
             {/* Navigation Items */}
@@ -114,10 +110,7 @@ export const Navigation = () => {
         <div className="px-4">
           <div className="flex items-center justify-between h-16">
             <Link to="/" className="flex items-center space-x-2">
-              <img src={logoIcon} alt="Smart Samadhaan" className="h-8 w-8" />
-              <div>
-                <h1 className="text-lg font-bold text-primary">Smart Samadhaan</h1>
-              </div>
+              <img src={logoFull} alt="Smart Samadhaan" className="h-10 w-auto" />
             </Link>
 
             <Button
